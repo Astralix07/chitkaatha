@@ -44,71 +44,73 @@ export default function CreateChit() {
 
   return (
     <Layout>
-      <Card className="border-2 border-muted shadow-none">
-        <CardHeader className="bg-muted/30 pb-4">
-          <CardTitle className="text-xl bilingual-text">
+      <Card className="border shadow-none max-w-lg mx-auto">
+        <CardHeader className="bg-muted/30 pb-3">
+          <CardTitle className="text-lg bilingual-text">
             <span>{t('createChit')}</span>
-            <span className="text-base font-normal text-muted-foreground">New Chit</span>
+            <span className="bilingual-secondary">New Chit</span>
           </CardTitle>
         </CardHeader>
-        <CardContent className="pt-6">
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="name" className="text-lg font-medium">
-                {t('chitName')} <span className="text-muted-foreground text-sm font-normal">/ Name</span>
+        <CardContent className="pt-4">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <div className="space-y-1">
+              <Label htmlFor="name" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                {t('chitName')}
               </Label>
               <Input 
                 id="name" 
                 {...register("name", { required: true })} 
-                className="h-12 text-lg" 
+                className="h-9 text-sm" 
                 placeholder="Ex: Lakshmi Chit"
               />
-              {errors.name && <span className="text-destructive text-sm">Required</span>}
+              {errors.name && <span className="text-destructive text-[10px] font-bold">Required</span>}
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="monthlyAmount" className="text-lg font-medium">
-                {t('monthlyAmount')} <span className="text-muted-foreground text-sm font-normal">/ ₹</span>
-              </Label>
-              <Input 
-                id="monthlyAmount" 
-                type="number"
-                {...register("monthlyAmount", { required: true, min: 1 })} 
-                className="h-12 text-lg" 
-                placeholder="2000"
-              />
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-1">
+                <Label htmlFor="monthlyAmount" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  {t('monthlyAmount')} (₹)
+                </Label>
+                <Input 
+                  id="monthlyAmount" 
+                  type="number"
+                  {...register("monthlyAmount", { required: true, min: 1 })} 
+                  className="h-9 text-sm" 
+                  placeholder="2000"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <Label htmlFor="totalMembers" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  {t('totalMembers')}
+                </Label>
+                <Input 
+                  id="totalMembers" 
+                  type="number"
+                  {...register("totalMembers", { required: true, min: 1 })} 
+                  className="h-9 text-sm" 
+                  placeholder="20"
+                />
+              </div>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="totalMembers" className="text-lg font-medium">
-                {t('totalMembers')} <span className="text-muted-foreground text-sm font-normal">/ Count</span>
-              </Label>
-              <Input 
-                id="totalMembers" 
-                type="number"
-                {...register("totalMembers", { required: true, min: 1 })} 
-                className="h-12 text-lg" 
-                placeholder="20"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="startMonth" className="text-lg font-medium">
-                {t('startMonth')} <span className="text-muted-foreground text-sm font-normal">/ Month</span>
+            <div className="space-y-1">
+              <Label htmlFor="startMonth" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                {t('startMonth')}
               </Label>
               <Input 
                 id="startMonth" 
                 type="month"
                 {...register("startMonth", { required: true })} 
-                className="h-12 text-lg" 
+                className="h-9 text-sm" 
               />
             </div>
 
-            <div className="pt-4 flex gap-4">
-              <Button type="button" variant="outline" className="flex-1 h-12 text-lg" onClick={() => setLocation('/')}>
+            <div className="pt-2 flex gap-3">
+              <Button type="button" variant="ghost" className="flex-1 h-10 text-sm font-bold" onClick={() => setLocation('/')}>
                 {t('cancel')}
               </Button>
-              <Button type="submit" className="flex-1 h-12 text-lg font-bold">
+              <Button type="submit" className="flex-1 h-10 text-sm font-bold">
                 {t('save')}
               </Button>
             </div>

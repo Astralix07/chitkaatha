@@ -57,12 +57,12 @@ export default function ChitDetail() {
 
   return (
     <Layout>
-      <div className="space-y-6 pb-20">
-        <div className="bg-white rounded-lg border-2 p-5 shadow-sm space-y-4">
+      <div className="space-y-4 pb-20">
+        <div className="bg-white rounded-md border p-4 shadow-sm space-y-2">
           <div className="flex justify-between items-start">
-            <div className="space-y-1">
-              <h2 className="text-3xl font-black text-primary tracking-tight">{chit.name}</h2>
-              <div className="flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground font-medium">
+            <div className="space-y-0.5">
+              <h2 className="text-xl font-bold text-primary tracking-tight">{chit.name}</h2>
+              <div className="flex flex-wrap gap-x-3 text-xs text-muted-foreground font-medium">
                 <span>{t('monthlyAmount')}: ₹{chit.monthlyAmount.toLocaleString()}</span>
                 <span>{t('totalMembers')}: {chit.totalMembers}</span>
               </div>
@@ -70,32 +70,31 @@ export default function ChitDetail() {
             
             <Dialog open={isAddMemberOpen} onOpenChange={setIsAddMemberOpen}>
               <DialogTrigger asChild>
-                <Button variant="outline" className="gap-2 border-2 h-11 font-bold">
-                  <UserPlus className="h-5 w-5" />
+                <Button variant="outline" size="sm" className="gap-1.5 h-8 font-semibold">
+                  <UserPlus className="h-3.5 w-3.5" />
                   {t('addParticipant')}
                 </Button>
               </DialogTrigger>
-              <DialogContent className="p-0 overflow-hidden border-2">
-                <DialogHeader className="p-6 bg-muted/30 border-b">
-                  <DialogTitle className="text-xl">{t('addParticipant')}</DialogTitle>
+              <DialogContent className="p-0 overflow-hidden sm:max-w-[400px]">
+                <DialogHeader className="p-4 bg-muted/30 border-b">
+                  <DialogTitle className="text-base">{t('addParticipant')}</DialogTitle>
                 </DialogHeader>
-                <div className="p-4 max-h-80 overflow-y-auto">
-                  <div className="grid gap-2">
+                <div className="p-2 max-h-64 overflow-y-auto">
+                  <div className="grid gap-1">
                     {availableMembers.map(member => (
                       <Button 
                         key={member.id} 
-                        variant="outline" 
-                        className="justify-between h-14 text-lg font-bold border-2 hover:bg-muted"
+                        variant="ghost" 
+                        className="justify-between h-10 text-sm font-medium hover:bg-muted"
                         onClick={() => handleAddMemberToChit(member.id)}
                       >
                         <span>{member.name}</span>
-                        <UserPlus className="h-5 w-5 text-primary" />
+                        <UserPlus className="h-3.5 w-3.5 text-primary" />
                       </Button>
                     ))}
                     {availableMembers.length === 0 && (
-                      <div className="text-center py-6">
-                        <p className="text-muted-foreground mb-4">No new members found.</p>
-                        <Button variant="link" className="font-bold">Create members in directory</Button>
+                      <div className="text-center py-4 text-xs">
+                        <p className="text-muted-foreground">No new members found.</p>
                       </div>
                     )}
                   </div>
@@ -105,34 +104,33 @@ export default function ChitDetail() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between bg-white p-3 rounded-lg border-2 shadow-sm">
-          <Button variant="ghost" size="icon" onClick={() => navigateMonth('prev')} className="h-12 w-12">
-            <ChevronLeft className="h-8 w-8" />
+        <div className="flex items-center justify-between bg-white px-2 py-1.5 rounded-md border shadow-sm">
+          <Button variant="ghost" size="icon" onClick={() => navigateMonth('prev')} className="h-8 w-8">
+            <ChevronLeft className="h-5 w-5" />
           </Button>
           <div className="text-center">
-            <h3 className="text-xl font-black">{format(currentDate, 'MMMM yyyy')}</h3>
-            <p className="text-xs text-muted-foreground uppercase font-black tracking-widest">{t('month')}</p>
+            <h3 className="text-sm font-bold uppercase tracking-tight">{format(currentDate, 'MMMM yyyy')}</h3>
           </div>
-          <Button variant="ghost" size="icon" onClick={() => navigateMonth('next')} className="h-12 w-12">
-            <ChevronRight className="h-8 w-8" />
+          <Button variant="ghost" size="icon" onClick={() => navigateMonth('next')} className="h-8 w-8">
+            <ChevronRight className="h-5 w-5" />
           </Button>
         </div>
 
-        <div className="border-2 rounded-lg overflow-hidden bg-white shadow-sm overflow-x-auto">
+        <div className="border rounded-md overflow-hidden bg-white shadow-sm overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-muted hover:bg-muted h-14">
-                <TableHead className="w-[60px] text-center font-black text-black border-r">No</TableHead>
-                <TableHead className="font-black text-black border-r">{t('name')}</TableHead>
-                <TableHead className="w-[120px] text-center font-black text-black border-r">{t('paid')}</TableHead>
-                <TableHead className="w-[100px] text-center font-black text-black border-r">{t('date')}</TableHead>
-                <TableHead className="w-[150px] font-black text-black">{t('notes')}</TableHead>
+              <TableRow className="bg-muted/30 hover:bg-muted/30 h-10">
+                <TableHead className="w-[40px] text-center font-semibold text-muted-foreground text-xs uppercase border-r">No</TableHead>
+                <TableHead className="font-semibold text-muted-foreground text-xs uppercase border-r">{t('name')}</TableHead>
+                <TableHead className="w-[80px] text-center font-semibold text-muted-foreground text-xs uppercase border-r">{t('paid')}</TableHead>
+                <TableHead className="w-[80px] text-center font-semibold text-muted-foreground text-xs uppercase border-r">{t('date')}</TableHead>
+                <TableHead className="font-semibold text-muted-foreground text-xs uppercase">{t('notes')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {chit.memberIds.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center py-12 text-muted-foreground font-bold italic">
+                  <TableCell colSpan={5} className="text-center py-8 text-muted-foreground text-sm">
                     {t('noChits')}
                   </TableCell>
                 </TableRow>
@@ -142,28 +140,28 @@ export default function ChitDetail() {
                   const isPaid = payment?.paid;
 
                   return (
-                    <TableRow key={member.id} className="h-16 hover:bg-muted/5">
-                      <TableCell className="text-center font-bold border-r bg-muted/5">{index + 1}</TableCell>
-                      <TableCell className="font-bold text-lg border-r cursor-pointer hover:text-primary transition-colors" onClick={() => setSelectedMemberHistory(member)}>
+                    <TableRow key={member.id} className="h-10 hover:bg-muted/5">
+                      <TableCell className="text-center font-medium border-r bg-muted/5 text-xs">{index + 1}</TableCell>
+                      <TableCell className="font-semibold text-sm border-r cursor-pointer hover:text-primary" onClick={() => setSelectedMemberHistory(member)}>
                         {member.name}
                       </TableCell>
-                      <TableCell className="text-center p-2 border-r">
+                      <TableCell className="text-center p-1 border-r">
                         <button
                           className={cn(
-                            "w-full h-12 rounded-md flex items-center justify-center border-2 transition-all active:scale-95",
+                            "w-full h-7 rounded flex items-center justify-center border transition-all active:scale-95",
                             isPaid 
-                              ? "bg-emerald-600 border-emerald-700 text-white shadow-sm" 
-                              : "bg-white border-muted-foreground/30 text-muted-foreground hover:border-muted-foreground"
+                              ? "bg-emerald-600 border-emerald-700 text-white" 
+                              : "bg-white border-muted-foreground/20 text-muted-foreground"
                           )}
                           onClick={() => togglePayment(chit.id, member.id, currentMonthStr, chit.monthlyAmount)}
                         >
-                          {isPaid ? <Check className="h-7 w-7 stroke-[3]" /> : <X className="h-7 w-7 stroke-[3]" />}
+                          {isPaid ? <Check className="h-4 w-4 stroke-[3]" /> : <X className="h-4 w-4 stroke-[3]" />}
                         </button>
                       </TableCell>
-                      <TableCell className="text-center text-muted-foreground font-bold border-r">
+                      <TableCell className="text-center text-muted-foreground text-xs border-r">
                         {isPaid && payment.date ? format(parseISO(payment.date), 'dd-MMM') : '—'}
                       </TableCell>
-                      <TableCell className="text-muted-foreground font-medium italic">
+                      <TableCell className="text-muted-foreground text-xs italic truncate max-w-[100px]">
                         {payment?.notes || "—"}
                       </TableCell>
                     </TableRow>
@@ -174,16 +172,16 @@ export default function ChitDetail() {
           </Table>
         </div>
 
-        <div className="fixed bottom-0 left-0 right-0 bg-primary text-primary-foreground p-5 border-t-2 border-primary-foreground/20 flex justify-between items-center z-20 container max-w-4xl mx-auto rounded-t-xl shadow-[0_-4px_20px_rgba(0,0,0,0.15)]">
-          <div className="space-y-0.5">
-            <span className="text-primary-foreground/70 text-xs font-black uppercase tracking-widest">{t('totalCollected')}</span>
-            <span className="text-3xl font-black block">₹{totalPaid.toLocaleString()}</span>
+        <div className="fixed bottom-0 left-0 right-0 bg-white border-t p-3 flex justify-between items-center z-20 container max-w-4xl mx-auto shadow-[0_-1px_10px_rgba(0,0,0,0.05)]">
+          <div className="flex flex-col">
+            <span className="text-muted-foreground text-[10px] font-bold uppercase tracking-widest">{t('totalCollected')}</span>
+            <span className="text-lg font-bold text-primary">₹{totalPaid.toLocaleString()}</span>
           </div>
-          <div className="text-right font-black">
-             <span className="text-xl opacity-90">
+          <div className="text-right">
+             <span className="text-sm font-bold block">
                {members.filter(m => chit.memberIds.includes(m.id)).filter(m => getPaymentStatus(m.id)?.paid).length} / {chit.memberIds.length}
              </span>
-             <span className="block text-xs opacity-60 uppercase">{t('paid')}</span>
+             <span className="text-[10px] text-muted-foreground uppercase font-medium">{t('paid')}</span>
           </div>
         </div>
 

@@ -30,24 +30,24 @@ export default function Landing() {
         </Button>
       </div>
 
-      <div className="w-full max-w-sm space-y-8 text-center">
-        <div className="space-y-2">
-          <h1 className="text-4xl font-extrabold tracking-tighter text-primary">ChitKhata</h1>
-          <p className="text-muted-foreground font-medium">Digital Register for Chit Funds</p>
+      <div className="w-full max-w-[320px] space-y-6 text-center">
+        <div className="space-y-1">
+          <h1 className="text-3xl font-black tracking-tighter text-primary">ChitKhata</h1>
+          <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">Digital Register</p>
         </div>
 
-        <Card className="border-2 shadow-none text-left">
-          <CardContent className="pt-6 space-y-6">
-            <form onSubmit={handleAuth} className="space-y-4">
-              <div className="space-y-2">
-                <Label>{t('phone')}</Label>
-                <Input type="tel" placeholder="Enter phone" required className="h-12" />
+        <Card className="border shadow-none text-left">
+          <CardContent className="pt-6 space-y-4">
+            <form onSubmit={handleAuth} className="space-y-3">
+              <div className="space-y-1">
+                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{t('phone')}</Label>
+                <Input type="tel" placeholder="9876543210" required className="h-9 text-sm" />
               </div>
-              <div className="space-y-2">
-                <Label>{t('password')}</Label>
-                <Input type="password" placeholder="Enter password" required className="h-12" />
+              <div className="space-y-1">
+                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{t('password')}</Label>
+                <Input type="password" placeholder="••••••••" required className="h-9 text-sm" />
               </div>
-              <Button type="submit" className="w-full h-14 text-xl font-bold mt-4">
+              <Button type="submit" className="w-full h-10 text-sm font-bold mt-2">
                 {t('login')}
               </Button>
             </form>
@@ -56,12 +56,12 @@ export default function Landing() {
               <div className="absolute inset-0 flex items-center">
                 <span className="w-full border-t"></span>
               </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-background px-2 text-muted-foreground font-bold">Or</span>
+              <div className="relative flex justify-center text-[10px] uppercase">
+                <span className="bg-background px-2 text-muted-foreground font-black">Or</span>
               </div>
             </div>
 
-            <Button variant="outline" className="w-full h-14 text-xl font-bold" onClick={handleAuth}>
+            <Button variant="outline" className="w-full h-10 text-sm font-bold" onClick={handleAuth}>
               {t('createAccount')}
             </Button>
           </CardContent>
