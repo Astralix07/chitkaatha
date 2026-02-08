@@ -44,6 +44,10 @@ interface AppState {
   language: Language;
   setLanguage: (lang: Language) => void;
   
+  isAuthenticated: boolean;
+  login: () => void;
+  logout: () => void;
+
   members: Member[];
   addMember: (member: Omit<Member, 'id'>) => string;
   
@@ -66,6 +70,10 @@ export const useStore = create<AppState>()(
       language: 'en',
       setLanguage: (lang) => set({ language: lang }),
       
+      isAuthenticated: false,
+      login: () => set({ isAuthenticated: true }),
+      logout: () => set({ isAuthenticated: false }),
+
       members: [
         { id: '1', name: 'Ramesh', phone: '9876543210' },
         { id: '2', name: 'Sita', phone: '9876543211' },
@@ -93,7 +101,7 @@ export const useStore = create<AppState>()(
         set((state) => ({
           chits: state.chits.map(c => 
             c.id === chitId 
-              ? { ...c, memberIds: [...c.memberIds, memberId] }
+              ? { ...c, memberIds: Array.from(new Set([...c.memberIds, memberId])) }
               : c
           )
         }));
@@ -143,7 +151,7 @@ export const useStore = create<AppState>()(
       }
     }),
     {
-      name: 'chitkhata-storage',
+      name: 'chitkhata-storage-v2',
     }
   )
 );

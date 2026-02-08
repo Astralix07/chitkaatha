@@ -1,0 +1,204 @@
+ChitKhata Website Flow (Full)
+1️⃣ Landing Page (Login / Signup)
+
+Goal: Let organizer or member access the system.
+
+UI Elements:
+
+Logo / Name: ChitKhata
+
+Buttons (centered, big):
+
+Create Account / ఖాతా సృష్టించండి
+
+Login / లాగిన్ చేయండి
+
+Optional: Phone/email + password fields
+
+Labels:
+
+Name → Name / పేరు
+
+Phone → Phone / ఫోన్
+
+Password → Password / పాస్వర్డ్
+
+Behavior:
+
+After signup/login → redirect to Homepage
+
+2️⃣ Homepage (Organizer)
+
+Goal: Show all existing chits OR prompt to add new chit.
+
+UI Elements:
+
+Header (top):
+
+Create New Chit / కొత్త చిట్ సృష్టించండి (always visible)
+
+Body:
+
+If chits exist → show table of chits
+
+If no chits exist → show button: Add First Chit / మొదటి చిట్ జోడించండి
+
+Chits Table:
+
+No	Chit Name / చిట్ పేరు	Monthly Amount / నెలవారీ మొత్తం	Total Members / మొత్తం సభ్యులు	Start Month / ప్రారంభ నెల	Action / క్రియ
+1	Lakshmi	₹2,000	20	Jan 2026	Open / తెరవండి
+
+Behavior:
+
+Click Open → go to Chit Detail Page
+
+Click Create New Chit → go to Create Chit Page
+
+3️⃣ Create New Chit Page
+
+Goal: Allow organizer to add a new chit.
+
+Fields / Labels:
+
+Chit Name → Chit Name / చిట్ పేరు
+
+Monthly Amount → Monthly Amount / నెలవారీ మొత్తం
+
+Total Members → Total Members / మొత్తం సభ్యులు
+
+Start Month → Start Month / ప్రారంభ నెల
+
+Buttons:
+
+Save / సేవ్ చేయండి → redirect to Homepage
+
+Cancel / రద్దు → back to Homepage
+
+Behavior:
+
+After save, chit appears in Homepage Chits Table
+
+4️⃣ Chit Detail Page
+
+Goal: Show monthly payment table and participants.
+
+Header:
+
+Chit Name / చిట్ పేరు: Lakshmi Chit
+
+Monthly Amount / నెలవారీ మొత్తం: ₹2,000
+
+Total Members / మొత్తం సభ్యులు: 20
+
+Sections:
+
+A. Participants Table
+No	Name / పేరు	Paid / చెల్లించారు	Date / తేదీ	Notes / గమనిక
+1	Ramesh	✅	05-Jan	—
+2	Sita	❌	—	Late
+
+Buttons:
+
+Add Participant / సభ్యుని జోడించండి → opens small form: Name / Phone
+
+B. Monthly Payment Table
+
+Same as above (can be merged with participants)
+
+Organizer can mark Paid / Not Paid with single click → date auto-fills
+
+Totals at bottom: Total Collected / మొత్తం సేకరించినది: ₹XX,XXX
+
+Behavior:
+
+Table is scrollable if many members
+
+Optional: Export / Print (small button at top-right)
+
+C. Lump Sum Payout Table (optional section)
+Month / నెల	Member / సభ్యుడు	Amount / మొత్తం
+Jan	Sita	₹40,000
+Feb	Ramesh	₹40,000
+
+Can add manually → button: Add Payout / చెల్లింపును జోడించండి
+
+5️⃣ Add Participant / Member Form (Popup or small section)
+
+Fields:
+
+Name → Name / పేరు
+
+Phone → Phone / ఫోన్
+
+Buttons:
+
+Save / సేవ్ చేయండి → refresh participant table
+
+Cancel / రద్దు
+
+6️⃣ Member View (Optional)
+
+Goal: Allow members to see their own payment history.
+
+Behavior:
+
+Click their name in Chit Detail Table → open table:
+
+Month / నెల	Amount / మొత్తం	Status / స్థితి
+Jan	₹2,000	Paid / చెల్లించారు
+Feb	₹2,000	Not Paid / చెల్లించలేదు
+
+No editing, read-only
+
+7️⃣ Language Toggle
+
+Top-right corner of every page
+
+Switch: English / తెలుగు
+
+All UI text changes to selected language
+
+8️⃣ Flow Diagram (Simplified)
+Landing Page (Login/Signup)
+        |
+        v
+Homepage
+  - Show Existing Chits Table OR "Add First Chit"
+  - Header Button: Create New Chit
+        |
+        v
+Create New Chit Page  <-- Header Button from Homepage
+        |
+        v
+Chit Detail Page (Selected Chit)
+  - Participants Table
+  - Monthly Payment Table
+  - Lump Sum Payout Table (Optional)
+  - Add Participant Button
+        |
+        v
+Add Participant Form (Popup/Section)
+        |
+        v
+Back to Chit Detail Page
+        |
+        v
+Member View (Click member name)
+
+9️⃣ UX Rules / Notes
+
+Use tables instead of cards
+
+Big fonts and numbers
+
+Minimal buttons
+
+Field-specific words, not generic ones:
+
+Chit Name, Monthly Amount, Total Members, Paid, Date, Notes
+
+Clean layout, white background, grey borders
+
+No unnecessary animations
+
+Mobile + desktop friendly
