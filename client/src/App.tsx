@@ -5,12 +5,20 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
+import Home from "@/pages/Home";
+import CreateChit from "@/pages/CreateChit";
+import ViewChits from "@/pages/ViewChits";
+import ChitDetail from "@/pages/ChitDetail";
+import Members from "@/pages/Members";
+
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={Home} />
+      <Route path="/create-chit" component={CreateChit} />
+      <Route path="/view-chits" component={ViewChits} />
+      <Route path="/chit/:id" component={ChitDetail} />
+      <Route path="/members" component={Members} />
       <Route component={NotFound} />
     </Switch>
   );
