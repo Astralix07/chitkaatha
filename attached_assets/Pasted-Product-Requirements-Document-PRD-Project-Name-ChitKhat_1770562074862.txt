@@ -1,0 +1,278 @@
+Product Requirements Document (PRD)
+Project Name:
+
+ChitKhata – Digital Chit Fund Register
+
+1. Purpose / Problem Statement
+
+Chit funds in India are often managed manually:
+
+Organizers use handwritten books or Excel.
+
+Customers maintain their own physical book as proof.
+
+Tracking payments, payouts, and member data is error-prone.
+
+Older organizers (grandfather-age) are excellent with numbers but struggle with complex tools.
+
+Goal: Create a simple, clean, bilingual (English + Telugu) website for managing chit funds digitally, replacing books and Excel. Must be table-based, uncluttered, and extremely easy to use.
+
+2. Target Users
+
+Chit Fund Organizers
+
+Age: 50–80 years
+
+Tech comfort: Very low
+
+Needs: Add chits, track monthly payments, record payouts
+
+Chit Fund Members
+
+Age: 25–65 years
+
+Tech comfort: Basic
+
+Needs: Check payment history, proof of payments, track when they will get lump sum
+
+3. Key Features / Requirements
+3.1 User Roles
+
+Organizer
+
+Can create chits
+
+Add/edit members
+
+Mark monthly payments
+
+Record lump sum payouts
+
+View reports
+
+Member
+
+View own payment history
+
+View when they will receive lump sum
+
+3.2 Core Screens / Pages
+A. Home / Dashboard
+
+Buttons Only:
+
+Create Chit
+
+View Chits
+
+View Members
+
+Language toggle: English / Telugu
+
+Clean layout, no graphs or charts
+
+B. Create Chit
+
+Input fields:
+
+Chit Name
+
+Monthly Amount (₹)
+
+Total Members
+
+Start Month
+
+Save → shows in “View Chits”
+
+C. View Chits
+
+Table format:
+| No | Chit Name | Monthly Amount | Total Members | Start Month | Action |
+|----|-----------|----------------|----------------|------------|--------|
+| 1 | Lakshmi | ₹2000 | 20 | Jan 2026 | Open |
+
+Action = opens Chit Detail Page
+
+D. Chit Detail / Monthly Payment Table (Core Feature)
+
+Table format:
+| No | Name | Paid | Date | Notes |
+|----|--------|------|------|-------|
+| 1 | Ramesh | ✅ | 05-Jan | — |
+| 2 | Sita | ❌ | — | Late |
+
+Features:
+
+One-click mark Paid / Not Paid
+
+Auto-fill date when marked paid
+
+Total at bottom: Total Collected: ₹XXXX
+
+Notes field optional
+
+E. Member History / Proof
+
+Click on member → opens their history:
+| Month | Amount | Status |
+|-------|--------|--------|
+| Jan | ₹2000 | Paid |
+| Feb | ₹2000 | Not Paid |
+
+Clean, table-only view
+
+F. Chit Payouts (Lump Sum)
+
+Table:
+| Month | Member | Amount |
+|-------|--------|--------|
+| Jan | Sita | ₹40,000 |
+| Feb | Ramesh | ₹40,000 |
+
+Simple manual entry, optional notes
+
+3.3 UX / UI Rules
+
+White background
+
+Black text
+
+Grey table borders
+
+Big numbers, legible font
+
+No animations
+
+Minimal buttons (tap → action)
+
+Language toggle: English / Telugu
+
+3.4 Language Requirements
+
+Toggle between English / Telugu
+
+All UI text dual-labeled
+
+Examples:
+
+Paid → Paid / చెల్లించారు
+
+Not Paid → Not Paid / చెల్లించలేదు
+
+Month → Month / నెల
+
+3.5 Technical Requirements
+
+Frontend: Next.js + Tailwind CSS
+
+Backend / DB: Supabase (PostgreSQL)
+
+Tables:
+
+users (organizer + member info)
+
+chit_groups
+
+members
+
+monthly_payments
+
+chit_payouts
+
+Hosting: Replit (PWA optional)
+
+Authentication: Basic email + password (or phone OTP later)
+
+4. Database Schema (Simplified)
+
+users
+| id | name | role | phone | email | created_at |
+
+chit_groups
+| id | name | monthly_amount | total_members | start_month | organizer_id | created_at |
+
+members
+| id | name | phone | chit_group_id | created_at |
+
+monthly_payments
+| id | chit_group_id | member_id | month | amount | paid (bool) | date | notes |
+
+chit_payouts
+| id | chit_group_id | member_id | month | amount | notes |
+
+5. MVP Scope
+
+Organizer:
+
+Create chits
+
+Add members
+
+Mark monthly payments
+
+Record lump sum payouts
+
+View tables
+
+Member:
+
+View own history
+
+English / Telugu toggle
+
+Table-based, minimal design
+
+Totals at bottom of tables
+
+Print / export optional
+
+6. Nice-to-Have (Stretch Features)
+
+SMS / WhatsApp notifications on payment
+
+Analytics of payments (optional)
+
+Mobile-friendly PWA version
+
+Auto reminders for members (optional)
+
+7. Roadmap / Milestones
+
+Week 1:
+
+Setup frontend / backend
+
+Create tables / database
+
+Build Home, Create Chit, View Chit
+
+Week 2:
+
+Monthly Payment table
+
+Member history
+
+Chit Payout table
+
+Week 3:
+
+Language toggle
+
+Totals / simple print view
+
+Testing with real users (grandfather test)
+
+8. Success Metrics
+
+Organizer can fully replace physical books
+
+Members can view proof without asking
+
+Minimal clicks / confusion
+
+Works on desktop + mobile
+
+Acceptable to older users (test: grandparent can use without help)
+
+This PRD is developer-ready. You can copy it into Replit, share with a dev team, and start building.
