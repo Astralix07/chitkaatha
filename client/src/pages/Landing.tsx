@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -6,15 +7,63 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { Globe } from "lucide-react";
 import backgroundImage from "@/assets/background.png";
+import { toast } from "@/hooks/use-toast";
 
 export default function Landing() {
   const { t, language, setLanguage, login } = useStore();
   const [, setLocation] = useLocation();
+  const [isLogin, setIsLogin] = useState(true);
+  
+  // Form states
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
   const handleAuth = (e: React.FormEvent) => {
     e.preventDefault();
-    login();
-    setLocation('/');
+    
+    if (!isLogin && password !== confirmPassword) {
+      toast({
+        title: "Error",
+        description: "Passwords do not match",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Mock "Real" behavior: persist to localStorage
+    const users = JSON.parse(localStorage.getItem('mock_users') || '[]');
+    
+    if (isLogin) {
+      const user = users.find((u: any) => u.username === username && u.password === password);
+      if (user) {
+        login();
+        setLocation('/');
+      } else {
+        toast({
+          title: "Login Failed",
+          description: "Invalid username or password",
+          variant: "destructive",
+        });
+      }
+    } else {
+      if (users.find((u: any) => u.username === username)) {
+        toast({
+          title: "Signup Failed",
+          description: "Username already exists",
+          variant: "destructive",
+        });
+        return;
+      }
+      
+      users.push({ username, password });
+      localStorage.setItem('mock_users', JSON.stringify(users));
+      toast({
+        title: "Account Created",
+        description: "You can now login with your credentials",
+      });
+      setIsLogin(true);
+    }
   };
 
   return (
@@ -44,15 +93,45 @@ export default function Landing() {
           <CardContent className="pt-6 space-y-4">
             <form onSubmit={handleAuth} className="space-y-3">
               <div className="space-y-1">
-                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{t('phone')}</Label>
-                <Input type="tel" placeholder="9876543210" required className="h-9 text-sm" />
+                <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Username</Label>
+                <Input 
+                  type="text" 
+                  placeholder="Enter username" 
+                  required 
+                  className="h-9 text-sm"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  data-testid="input-username"
+                />
               </div>
               <div className="space-y-1">
                 <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{t('password')}</Label>
-                <Input type="password" placeholder="••••••••" required className="h-9 text-sm" />
+                <Input 
+                  type="password" 
+                  placeholder="••••••••" 
+                  required 
+                  className="h-9 text-sm"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  data-testid="input-password"
+                />
               </div>
-              <Button type="submit" className="w-full h-10 text-sm font-bold mt-2 shadow-lg">
-                {t('login')}
+              {!isLogin && (
+                <div className="space-y-1">
+                  <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Confirm Password</Label>
+                  <Input 
+                    type="password" 
+                    placeholder="••••••••" 
+                    required 
+                    className="h-9 text-sm"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    data-testid="input-confirm-password"
+                  />
+                </div>
+              )}
+              <Button type="submit" className="w-full h-10 text-sm font-bold mt-2 shadow-lg" data-testid="button-submit">
+                {isLogin ? t('login') : 'Sign Up'}
               </Button>
             </form>
             
@@ -65,8 +144,13 @@ export default function Landing() {
               </div>
             </div>
 
-            <Button variant="outline" className="w-full h-10 text-sm font-bold shadow-sm" onClick={handleAuth}>
-              {t('createAccount')}
+            <Button 
+              variant="outline" 
+              className="w-full h-10 text-sm font-bold shadow-sm" 
+              onClick={() => setIsLogin(!isLogin)}
+              data-testid="button-toggle-auth"
+            >
+              {isLogin ? t('createAccount') : 'Back to Login'}
             </Button>
           </CardContent>
         </Card>

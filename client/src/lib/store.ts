@@ -74,20 +74,14 @@ export const useStore = create<AppState>()(
       login: () => set({ isAuthenticated: true }),
       logout: () => set({ isAuthenticated: false }),
 
-      members: [
-        { id: '1', name: 'Ramesh', phone: '9876543210' },
-        { id: '2', name: 'Sita', phone: '9876543211' },
-        { id: '3', name: 'Ganesh', phone: '9876543212' },
-      ],
+      members: [],
       addMember: (member) => {
         const id = nanoid();
         set((state) => ({ members: [...state.members, { ...member, id }] }));
         return id;
       },
       
-      chits: [
-        { id: '1', name: 'Lakshmi Chit', monthlyAmount: 2000, totalMembers: 20, startMonth: '2025-01', status: 'open', memberIds: ['1', '2', '3'] }
-      ],
+      chits: [],
       addChit: (chitData) => {
         const newChit: Chit = {
           ...chitData,
@@ -107,9 +101,7 @@ export const useStore = create<AppState>()(
         }));
       },
       
-      payments: [
-        { id: '1', chitId: '1', memberId: '1', month: '2025-01', amount: 2000, paid: true, date: '2025-01-05', notes: '' },
-      ],
+      payments: [],
       togglePayment: (chitId, memberId, month, amount) => {
         set((state) => {
           const existingIndex = state.payments.findIndex(
